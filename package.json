@@ -1,0 +1,14 @@
+{
+  "name": "duitku-catatan-keuangan",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Duitku — aplikasi pencatatan uang satu halaman untuk latihan HTML, CSS, Vanilla JS, dan alur backend.",
+  "scripts": {
+    "dev": "serve . -l 5500",
+    "start": "serve . -l 5500"
+  },
+  "devDependencies": {
+    "serve": "^14.2.4"
+  }
+}
