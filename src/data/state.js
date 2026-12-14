@@ -65,3 +65,74 @@
   CEK:
   node --check src/data/state.js
 */
+
+import { createId } from "../utils/helpers.js";
+
+export const CATEGORIES = [
+  "Gaji",
+  "Bonus",
+  "Penjualan",
+  "Investasi",
+  "Makanan",
+  "Transportasi",
+  "Tagihan",
+  "Belanja",
+  "Hiburan",
+  "Kesehatan",
+  "Lainnya",
+];
+
+export const PAYMENT_METHODS = [
+  "Tunai",
+  "Transfer Bank",
+  "E-Wallet",
+  "QRIS",
+  "Lainnya",
+];
+
+export const TRANSACTION_TYPES = {
+  income: "Pemasukan",
+  expense: "Pengeluaran",
+};
+
+export const state = {
+  transactions: [],
+  filters: {
+    keyword: "",
+    type: "all",
+    category: "all",
+    sort: "newest",
+  },
+  editingId: null,
+  isLoading: false,
+};
+
+export const addTransaction = (payload) => {
+  const transaction = {
+    ...payload,
+    id: createId(),
+    createdAt: new Date().toISOString,
+  };
+  state.transactions.push(transaction);
+  return transaction;
+};
+
+export const updateTransaction = (payload, id) => {
+  const index = state.transactions.findIndex(
+    (transaction) => transaction.id === id,
+  );
+
+  if (!index) return null;
+  const updatedTransaction = {
+    ...state.transactions[index],
+    ...payload,
+    id: state.transactions[index].id,
+    createdAt: state.transactions[index].createdAt,
+  };
+  state.transactions[index] = updatedTransaction;
+  return updatedTransaction;
+};
+
+export const deleteTransaction = (payload) => {
+  const arr1 = state.transactions.filter;
+};

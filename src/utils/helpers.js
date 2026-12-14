@@ -58,12 +58,12 @@ export const formatDate = (isoDate) => {
   }).format(new Date(isoDate));
 };
 export const getTodayISO = () =>
-  new Int1.DateTimeFormat("en-CA").format(new Date());
+  new Intl.DateTimeFormat("en-CA").format(new Date());
 
 export const validateTransaction = (payload = {}) => {
   const errors = {};
 
-  if (payload.type !== "income" || payload.type !== "expense") {
+  if (payload.type !== "income" && payload.type !== "expense") {
     errors.type = "Jenis transaksi tidak valid";
   }
 
@@ -117,4 +117,6 @@ export const validateTransaction = (payload = {}) => {
   if (note.length > 120) {
     errors.note = "Note maksimal 120 karakter!";
   }
+
+  return errors;
 };
