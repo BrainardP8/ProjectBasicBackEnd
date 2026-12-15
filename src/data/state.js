@@ -133,6 +133,99 @@ export const updateTransaction = (payload, id) => {
   return updatedTransaction;
 };
 
-export const deleteTransaction = (payload) => {
-  const arr1 = state.transactions.filter;
+export const deleteTransaction = (id) => {
+  const arr1 = state.transactions.filter(
+    (transaction) => transaction.id !== id,
+  );
+  const isDeleted = arr1.length !== state.transactions.length;
+  state.transactions = arr1;
+  return isDeleted;
+};
+
+export const findTransactionById = (id) => {
+  return state.transactions.find((transaction) => transaction.id == id);
+};
+
+export const setEditingId = (id) => {
+  state.editingId = id;
+};
+
+export const setFilter = (key, value) => {
+  state.filters = {
+    ...state.filters,
+    [key]: value,
+  };
+};
+
+export const resetFilters = () => {
+  state.filters = {
+    keyword: "",
+    type: "all",
+    category: "all",
+    sort: "newest",
+  };
+};
+
+export const getVisibleTransactions = () => {
+  const { keyword, type, category, sort } = state.filters;
+  const normalizedKeyword = keyword.trim().toLowerCase();
+  let result = [...state.transactions];
+
+  if (normalizedKeyword) {
+    result = result.filter((transaction) => {
+      const description = String(transaction.description ?? "").toLowerCase();
+      const note = String(transaction.note ?? "").toLowerCase();
+
+      return (
+        description.includes(normalizedKeyword) ||
+        note.includes(normalizedKeyword)
+      );
+    });
+  }
+
+  if (type !== "all") {
+    result = result.filter((transaction) => transaction.type === type);
+  }
+
+  if (category !== "all") {
+    result = result.category(
+      (transaction) => transaction.category === category,
+    );
+  }
+
+  result.sort((a, b) => {
+    if (sort === "oldest") {
+      const byDate = String(a.Date).localeCompare(String(b.Date));
+      if (byDate !== 0) return byDate;
+      return String(a.createdAt).localeCompare(String(b.createdAt));
+    } else if (sort === "highest") {
+      return Number(b.amount) - Number(a.amount);
+    } else if (sort === "lowest") {
+      return Number(a.amount) - Number(b.amount);
+    }
+    const byDate = String(b.Date).localeCompare(String(a.Date));
+    if (byDate !== 0) return byDate;
+    return String(b.createdAt).localeCompare(String(a.createdAt));
+  });
+  return result;
+};
+
+export const getSummary = () => {
+  const totals = state.transactions.reduce(
+    (acc, transaction) => {
+      const amount = Number(transaction.amount) || 0;
+
+      if (transaction.type === "income") acc.income += amount;
+      else if (transaction.type === "expense") acc.expense += amount;
+      return acc;
+    },
+    { income: 0, expense: 0 },
+  );
+
+  return {
+    balance: totals.income - totals.expense,
+    income: totals.income,
+    expense: totals.expense,
+    count: state.transactions.length,
+  };
 };
